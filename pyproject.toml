@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "pants-release-hub"
+name = "jaymd96-pants-release-hub"
 dynamic = ["version"]
 description = "Pure Python release hub publishing client for Pants plugins"
 readme = "README.md"
