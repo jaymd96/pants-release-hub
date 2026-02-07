@@ -1,0 +1,6 @@
+{
+  "name": "release-hub",
+  "version": "0.2.0",
+  "description": "General-purpose release hub publishing client with version detection and retry",
+  "skills": "./skills/"
+}
