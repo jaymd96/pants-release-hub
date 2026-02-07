@@ -1,7 +1,7 @@
 """Request and result models for release hub operations."""
 
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Optional
 
 from pants_release_hub._version import (
     ReleaseType,
@@ -21,10 +21,10 @@ class PublishRequest:
     artifact_url: str
     manifest_yaml: str
 
-    channel: str | None = None
-    release_type: ReleaseType | None = None
-    changelog: str | None = None
-    published_by: str | None = None
+    channel: Optional[str] = None
+    release_type: Optional[ReleaseType] = None
+    changelog: Optional[str] = None
+    published_by: Optional[str] = None
     labels: dict[str, str] = field(default_factory=dict)
     dry_run: bool = False
 
@@ -67,7 +67,7 @@ class PublishResult:
     """Result of publishing to a release hub."""
 
     success: bool
-    release_id: str | None = None
+    release_id: Optional[str] = None
     message: str = ""
     dry_run: bool = False
     api_response: dict[str, Any] = field(default_factory=dict)

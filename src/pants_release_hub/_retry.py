@@ -2,7 +2,7 @@
 
 import time
 from dataclasses import dataclass
-from typing import Callable, TypeVar
+from typing import Callable, Optional, TypeVar
 
 from pants_release_hub._errors import RetryExhaustedError
 
@@ -31,7 +31,7 @@ NO_RETRY = RetryPolicy(max_attempts=1)
 def retry(
     func: Callable[[], T],
     policy: RetryPolicy,
-    is_retryable: Callable[[Exception], bool] | None = None,
+    is_retryable: Optional[Callable[[Exception], bool]] = None,
 ) -> T:
     """Execute ``func`` with retry according to ``policy``.
 
@@ -47,7 +47,7 @@ def retry(
     Raises:
         RetryExhaustedError: If all attempts are exhausted.
     """
-    last_exc: Exception | None = None
+    last_exc: Optional[Exception] = None
     for attempt in range(policy.max_attempts):
         try:
             return func()

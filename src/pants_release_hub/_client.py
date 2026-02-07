@@ -3,7 +3,7 @@
 import json
 import urllib.error
 import urllib.request
-from typing import Any
+from typing import Any, Optional
 
 from pants_release_hub._errors import (
     AuthError,
@@ -32,9 +32,9 @@ class ApolloHubClient:
     def __init__(
         self,
         base_url: str,
-        auth_token: str | None = None,
+        auth_token: Optional[str] = None,
         timeout: int = 30,
-        retry_policy: RetryPolicy | None = None,
+        retry_policy: Optional[RetryPolicy] = None,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.auth_token = auth_token
@@ -70,7 +70,7 @@ class ApolloHubClient:
         except Exception:
             return False
 
-    def get_product(self, product_id: str) -> dict[str, Any] | None:
+    def get_product(self, product_id: str) -> Optional[dict[str, Any]]:
         """Look up a product by ID. Returns None if not found."""
         try:
             return self._get(f"/api/v1/products/{product_id}")
@@ -83,7 +83,7 @@ class ApolloHubClient:
         self,
         product_id: str,
         *,
-        channel: str | None = None,
+        channel: Optional[str] = None,
         page: int = 1,
         page_size: int = 20,
     ) -> Page:

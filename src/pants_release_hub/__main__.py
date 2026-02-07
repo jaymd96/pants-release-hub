@@ -12,6 +12,7 @@ Usage:
 import argparse
 import json
 import sys
+from typing import List, Optional
 
 from pants_release_hub._client import ApolloHubClient
 from pants_release_hub._models import PublishRequest, build_artifact_url
@@ -19,7 +20,7 @@ from pants_release_hub._retry import NO_RETRY, RetryPolicy
 from pants_release_hub._version import detect_version, detect_release_type
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(prog="pants-release-hub", description="Release hub CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 

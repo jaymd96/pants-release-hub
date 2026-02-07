@@ -6,6 +6,7 @@ Supports SLS orderable, SemVer, PEP 440, and CalVer formats.
 import re
 from dataclasses import dataclass
 from enum import Enum
+from typing import Optional
 
 
 class VersionFormat(str, Enum):
@@ -35,11 +36,11 @@ class VersionInfo:
     raw: str
     format: VersionFormat
     release_type: ReleaseType
-    major: int | None = None
-    minor: int | None = None
-    patch: int | None = None
-    prerelease: str | None = None
-    build_metadata: str | None = None
+    major: Optional[int] = None
+    minor: Optional[int] = None
+    patch: Optional[int] = None
+    prerelease: Optional[str] = None
+    build_metadata: Optional[str] = None
 
 
 # SLS patterns
@@ -120,7 +121,7 @@ def default_channel_for_release_type(release_type: ReleaseType) -> str:
     }[release_type]
 
 
-def _try_sls(version: str) -> VersionInfo | None:
+def _try_sls(version: str) -> Optional[VersionInfo]:
     m = _SLS_RELEASE.match(version)
     if m:
         return VersionInfo(
@@ -155,7 +156,7 @@ def _try_sls(version: str) -> VersionInfo | None:
     return None
 
 
-def _try_semver(version: str) -> VersionInfo | None:
+def _try_semver(version: str) -> Optional[VersionInfo]:
     m = _SEMVER.match(version)
     if m is None:
         return None
@@ -174,7 +175,7 @@ def _try_semver(version: str) -> VersionInfo | None:
     )
 
 
-def _try_pep440(version: str) -> VersionInfo | None:
+def _try_pep440(version: str) -> Optional[VersionInfo]:
     m = _PEP440.match(version)
     if m is None:
         return None
@@ -196,7 +197,7 @@ def _try_pep440(version: str) -> VersionInfo | None:
     )
 
 
-def _try_calver(version: str) -> VersionInfo | None:
+def _try_calver(version: str) -> Optional[VersionInfo]:
     m = _CALVER.match(version)
     if m is None:
         return None
