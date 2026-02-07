@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "jaymd96-pants-release-hub"
 dynamic = ["version"]
-description = "Pure Python release hub publishing client for Pants plugins"
+description = "General-purpose release hub publishing client"
 readme = "README.md"
 requires-python = ">=3.11,<4"
 license = "Apache-2.0"

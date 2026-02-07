@@ -1,29 +1,57 @@
-"""Pure Python release hub publishing client for Pants plugins."""
+"""General-purpose release hub publishing client."""
 
-from pants_release_hub._publish import (
-    ApolloHubClient,
-    PublishAuthError,
-    PublishConnectionError,
-    PublishError,
-    PublishRequest,
-    PublishResult,
-    PublishValidationError,
+from pants_release_hub._errors import (
+    AuthError,
+    ConflictError,
+    ConnectionError,
+    NotFoundError,
+    ReleaseHubError,
+    RetryExhaustedError,
+    ValidationError,
+)
+from pants_release_hub._version import (
     ReleaseType,
-    build_artifact_url,
+    VersionFormat,
+    VersionInfo,
     default_channel_for_release_type,
     detect_release_type,
+    detect_version,
 )
+from pants_release_hub._models import (
+    Page,
+    PublishRequest,
+    PublishResult,
+    Release,
+    build_artifact_url,
+)
+from pants_release_hub._client import ApolloHubClient
+from pants_release_hub._retry import NO_RETRY, RetryPolicy
 
 __all__ = [
+    # Client
     "ApolloHubClient",
-    "PublishAuthError",
-    "PublishConnectionError",
-    "PublishError",
+    # Models
+    "Page",
     "PublishRequest",
     "PublishResult",
-    "PublishValidationError",
-    "ReleaseType",
+    "Release",
     "build_artifact_url",
+    # Version
+    "ReleaseType",
+    "VersionFormat",
+    "VersionInfo",
     "default_channel_for_release_type",
     "detect_release_type",
+    "detect_version",
+    # Retry
+    "NO_RETRY",
+    "RetryPolicy",
+    # Errors
+    "AuthError",
+    "ConflictError",
+    "ConnectionError",
+    "NotFoundError",
+    "ReleaseHubError",
+    "RetryExhaustedError",
+    "ValidationError",
 ]
